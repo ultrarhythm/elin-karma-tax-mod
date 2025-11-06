@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using BepInEx;
 using BepInEx.Logging;
 using HarmonyLib;
@@ -12,19 +12,8 @@ namespace karmaMod
         internal static new ManualLogSource Logger;
         private void Start()
         {
-            Logger = base.Logger;
-            Logger.LogInfo("karmahaxx loaded");
-            Logger.LogInfo("Attempting patch...");
-            try
-            {
-                var h = new Harmony("dingus.KarmaOnTax");
-                h.PatchAll();
-                Logger.LogInfo("Patch successful!");
-            }
-            catch (Exception ex)
-            {
-                Logger.LogInfo($"Patch failed: {ex}");
-            }
+            var h = new Harmony("dingus.KarmaOnTax");
+            h.PatchAll();
         }
     }
 
@@ -37,5 +26,12 @@ namespace karmaMod
         {
             EClass.player.ModKarma(20);
         }
+        /*
+                I feel so goddamn stupid after figuring this out bruh
+                I tried to modify the TryPayBill method n I was wondering why ts not working
+                TryPayBill is the method to DELIVER UR TAXES TO YOUR HOME / PAY FROM BANK ACCOUNT
+                NOT THE ACTUAL SYSTEM FOR PAYING OFF TAX BILLS
+                im worthless bro 
+        */
     }
 }
