@@ -1,6 +1,4 @@
-using System;
 using BepInEx;
-using BepInEx.Logging;
 using HarmonyLib;
 
 namespace karmaMod
@@ -8,8 +6,6 @@ namespace karmaMod
     [BepInPlugin("dingus.KarmaOnTax", "Get karma for paying tax", "1.0")]
     public class Plugin : BaseUnityPlugin
     {
-
-        internal static new ManualLogSource Logger;
         private void Start()
         {
             var h = new Harmony("dingus.KarmaOnTax");
